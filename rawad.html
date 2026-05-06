@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>حصالتي الذكية | دينار أردني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Tajawal', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2b1d 0%, #1a4d33 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* الحصالة الرئيسية */
+        .piggy-main {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 48px;
+            padding: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .piggy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0e2c5;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area i {
+            font-size: 3rem;
+            color: #e09d3e;
+        }
+
+        .logo-area h1 {
+            font-size: 1.9rem;
+            color: #2c5a3e;
+            font-weight: 800;
+        }
+
+        /* زر فتح الشات بوت */
+        .chat-toggle-btn {
+            background: #2c7a4d;
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+        }
+
+        .chat-toggle-btn:hover {
+            background: #1e5a38;
+            transform: scale(1.05);
+        }
+
+        .balance-card {
+            background: linear-gradient(145deg, #fcf6e8, #f5ebd8);
+            border-radius: 48px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .balance-label {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #a47148;
+            font-weight: 600;
+        }
+
+        .balance-amount {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #1f543b;
+            margin: 10px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .btn-quick {
+            background: #f2e5d4;
+            border: none;
+            padding: 14px 0;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #2d5a3e;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-quick:hover {
+            background: #e2cfb5;
+            transform: translateY(-2px);
+        }
+
+        .custom-input-group {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .custom-input-group input {
+            flex: 2;
+            padding: 15px 18px;
+            border-radius: 60px;
+            border: 2px solid #e2c294;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #2c7a4d;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1e5a38;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .btn-outline {
+            flex: 1;
+            background: transparent;
+            border: 2px solid #c9aa7b;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 30px 0 20px;
+        }
+
+        .feature-card {
+            background: #faf3e8;
+            border-radius: 28px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #e09d3e;
+            margin-bottom: 8px;
+        }
+
+        .progress-section {
+            margin: 20px 0;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 14px;
+            background: #e2cfb5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #e09d3e, #f3b664);
+            transition: width 0.4s;
+        }
+
+        /* الشات بوت المنبثق */
+        .chatbot-overlay {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 360px;
+            max-width: calc(100% - 40px);
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            animation: slideUp 0.2s ease;
+        }
+
+        .chatbot-overlay.open {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-header {
+            background: #2c5a3e;
+            padding: 16px 18px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            padding: 16px;
+            height: 350px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #fffbf5;
+        }
+
+        .message {
+            display: flex;
+            gap: 8px;
+            max-width: 85%;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-bubble {
+            background: #f0e3d4;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .user-message .message-bubble {
+            background: #2c7a4d;
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            background: white;
+            border-top: 1px solid #eddbbf;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 40px;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-area button {
+            background: #2c7a4d;
+            border: none;
+            width: 42px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 550px) {
+            .chatbot-overlay {
+                width: 90%;
+                left: 5%;
+                right: 5%;
+                bottom: 20px;
+            }
+            .quick-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="piggy-main">
+        <div class="piggy-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-piggy-bank"></i>
+                <h1>حصالتي الذكية</h1>
+            </div>
+            <button class="chat-toggle-btn" id="openChatBtn">
+                <i class="fa-regular fa-comment-dots"></i>
+            </button>
+        </div>
+
+        <div class="balance-card">
+            <div class="balance-label">مدخراتي الحالية</div>
+            <div class="balance-amount">
+                <span>د.أ</span>
+                <span id="balanceDisplay">0.00</span>
+            </div>
+        </div>
+
+        <div class="quick-grid">
+            <button class="btn-quick" data-amount="0.25"><i class="fa-solid fa-coins"></i> 0.25</button>
+            <button class="btn-quick" data-amount="0.5"><i class="fa-solid fa-coins"></i> 0.50</button>
+            <button class="btn-quick" data-amount="1"><i class="fa-solid fa-coins"></i> 1</button>
+            <button class="btn-quick" data-amount="5"><i class="fa-solid fa-coins"></i> 5</button>
+        </div>
+
+        <div class="custom-input-group">
+            <input type="number" id="customAmount" placeholder="مبلغ بالدينار" step="0.1" value="2">
+            <button class="btn-primary" id="addCustomBtn"><i class="fa-solid fa-plus"></i> أضف</button>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-outline" id="withdrawBtn"><i class="fa-solid fa-hand-holding-usd"></i> سحب</button>
+            <button class="btn-outline" id="resetBtn"><i class="fa-solid fa-trash-can"></i> تفريغ الكل</button>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h4>تحديات ادخارية</h4>
+                <small>تحدي 52 أسبوعاً</small>
+            </div>
+            <div class="feature-card" id="smartTip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h4>نصيحة اليوم</h4>
+                <small>ادخري أولاً قبل الصرف</small>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="goal-header">
+                <span><i class="fa-regular fa-flag-checkered"></i> هدفي: 500 دينار</span>
+                <span id="remainingText">المتبقي: 500 د.أ</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- شات بوت منبثق -->
+<div class="chatbot-overlay" id="chatbotOverlay">
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <i class="fa-regular fa-message"></i>
+            <div>
+                <strong>🤖 مستشارة الادخار</strong>
+                <div style="font-size: 0.7rem;">نصائح فورية وتحفيز</div>
+            </div>
+        </div>
+        <button class="close-chat" id="closeChatBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+            <div class="message-bubble">🌟 أهلاً بكِ! أنا رفيقة ادخارك. اسأليني: "نصيحة"، "تحدي"، "هدفي"، "رصيدي" أو أي سؤال!</div>
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="اكتبي سؤالك...">
+        <button id="sendChatBtn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    // ----------------------------- إدارة الحصالة -------------------------
+    let currentBalance = 0;
+    const goalTarget = 500;
+
+    function updateUI() {
+        document.getElementById('balanceDisplay').innerText = currentBalance.toFixed(3);
+        const percent = Math.min(100, (currentBalance / goalTarget) * 100);
+        document.getElementById('progressFill').style.width = percent + '%';
+        const remaining = Math.max(0, goalTarget - currentBalance);
+        document.getElementById('remainingText').innerHTML = `المتبقي: ${remaining.toFixed(3)} د.أ`;
+        localStorage.setItem('piggyBalanceJOD', currentBalance);
+        
+        if(currentBalance >= goalTarget && !window.celebratedFlag) {
+            window.celebratedFlag = true;
+            setTimeout(() => {
+                addChatMessage('bot', '🎉🎉 مبروووك! لقد حققتِ هدف الـ 500 دينار! أنتِ رائعة في الادخار. 🎯');
+            }, 300);
+        } else if(currentBalance < goalTarget) {
+            window.celebratedFlag = false;
+        }
+    }
+
+    function addMoney(amount) {
+        if(amount > 0) {
+            currentBalance += amount;
+            updateUI();
+            if(amount >= 5) addChatMessage('bot', `💪 رائعة! أضفتِ ${amount.toFixed(2)} دينار. أنتِ أقرب لهدفك!`);
+        }
+    }
+
+    function withdrawMoney() {
+        let amount = prompt("💸 كم تريدين سحبها؟ (بالدينار)", "5");
+        if(amount !== null) {
+            amount = parseFloat(amount);
+            if(isNaN(amount) || amount <= 0) return alert("المبلغ غير صالح");
+            if(amount > currentBalance) {
+                alert(`⚠️ رصيدك الحالي ${currentBalance.toFixed(3)} دينار فقط`);
+                addChatMessage('bot', `الرصيد الحالي ${currentBalance.toFixed(3)} د.أ، لا يمكن سحب أكثر.`);
+            } else {
+                currentBalance -= amount;
+                updateUI();
+                addChatMessage('bot', `تم سحب ${amount.toFixed(3)} دينار. استمري بالادخار 🌱`);
+                alert(`تم سحب ${amount.toFixed(3)} دينار.`);
+            }
+        }
+    }
+
+    function resetBalance() {
+        if(confirm("هل أنتِ متأكدة؟ سيتم تفريغ الحصالة بالكامل.")) {
+            currentBalance = 0;
+            updateUI();
+            addChatMessage('bot', '🔄 تم تفريغ الحصالة. بداية جديدة رائعة!');
+        }
+    }
+
+    // ---------------------------- شات بوت ---------------------------
+    function addChatMessage(sender, text) {
+        const messagesDiv = document.getElementById('chatMessages');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${sender === 'bot' ? 'bot-message' : 'user-message'}`;
+        msgDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+        messagesDiv.appendChild(msgDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function getBotResponse(userMsg) {
+        const msg = userMsg.toLowerCase().trim();
+        if(msg.includes('نصيحة') || msg.includes('نصائح')) {
+            const tips = [
+                "📌 قاعدة 50/30/20: 50% احتياجات، 30% رغبات، 20% ادخار.",
+                "💡 ابدئي بتحدي 52 أسبوعاً: ادخري في الأسبوع الأول 1 دينار، ثم زيدي دينار كل أسبوع.",
+                "📊 تتبعي مصاريفك أسبوعياً، المفاجآت الصغيرة تهدر المدخرات.",
+                "🎯 حولي الادخار لعادة أوتوماتيكية بمبلغ ثابت شهرياً."
+            ];
+            return tips[Math.floor(Math.random() * tips.length)];
+        }
+        else if(msg.includes('تحدي')) {
+            return "🎯 التحدي الذهبي: ادخري 0.50 دينار يومياً لمدة 3 أشهر ستحصلين على 45 ديناراً تقريباً. جربي؟";
+        }
+        else if(msg.includes('هدف') || msg.includes('هدفي')) {
+            return `🎯 هدفك الحالي: ${goalTarget} دينار. تبقى ${(goalTarget-currentBalance).toFixed(2)} د.أ. أنتِ على بعد خطوات!`;
+        }
+        else if(msg.includes('رصيد') || msg.includes('كم معي')) {
+            return `💰 رصيدك الحالي: ${currentBalance.toFixed(3)} دينار. استمري 👍`;
+        }
+        else if(msg.includes('شكرا')) {
+            return "🌷 العفو! أنا سعيدة بمساعدتك. ادخار موفق!";
+        }
+        else {
+            return "💬 يمكنني إعطاؤك نصيحة ادخارية، أو تحديث عن هدفك. اكتبي 'نصيحة' أو 'تحدي' أو 'رصيدي' 😊";
+        }
+    }
+
+    function sendUserMessage() {
+        const inputField = document.getElementById('chatInput');
+        const userText = inputField.value.trim();
+        if(userText === "") return;
+        addChatMessage('user', userText);
+        const reply = getBotResponse(userText);
+        setTimeout(() => addChatMessage('bot', reply), 300);
+        inputField.value = "";
+    }
+
+    // --------------------------- التحكم بالشات --------------------------
+    const overlay = document.getElementById('chatbotOverlay');
+    const openBtn = document.getElementById('openChatBtn');
+    const closeBtn = document.getElementById('closeChatBtn');
+
+    openBtn.addEventListener('click', () => {
+        overlay.classList.add('open');
+    });
+    closeBtn.addEventListener('click', () => {
+        overlay.classList.remove('open');
+    });
+    // إغلاق عند الضغط خارج الشات اختياري (نتركه بسيطاً)
+
+    // --------------------------- الأزرار وتحميل البيانات -----------------
+    document.querySelectorAll('.btn-quick').forEach(btn => {
+        btn.addEventListener('click', () => {
+            let amt = parseFloat(btn.getAttribute('data-amount'));
+            addMoney(amt);
+        });
+    });
+
+    document.getElementById('addCustomBtn').addEventListener('click', () => {
+        let amt = parseFloat(document.getElementById('customAmount').value);
+        if(isNaN(amt) || amt <= 0) amt = 0.5;
+        addMoney(amt);
+    });
+    document.getElementById('withdrawBtn').addEventListener('click', withdrawMoney);
+    document.getElementById('resetBtn').addEventListener('click', resetBalance);
+    document.getElementById('sendChatBtn').addEventListener('click', sendUserMessage);
+    document.getElementById('chatInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') sendUserMessage(); });
+    
+    function loadData() {
+        const saved = localStorage.getItem('piggyBalanceJOD');
+        if(saved !== null && !isNaN(parseFloat(saved))) currentBalance = parseFloat(saved);
+        else currentBalance = 0;
+        updateUI();
+        const tipsArr = ["وفري 0.50 دينار يومياً = 182 دينار سنوياً", "خصصي يوماً دون مصاريف", "تحدى نفسك بهدف شهري"];
+        document.querySelector('#smartTip small').innerText = tipsArr[Math.floor(Math.random()*tipsArr.length)];
+    }
+    loadData();
+</script>
+</body>
+</html>
